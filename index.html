@@ -1,0 +1,187 @@
+<!-- styles.less — LESS-стили (собирать в styles.css командой `lessc styles.less styles.css` или любым сборщиком) -->
+
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TO-DO List LESS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>TO-DO List LESS</h1>
+    </header>
+
+    <main class="container">
+      <nav class="controls">
+        <!-- кнопка открытия модалки добавления через якорь -->
+        <a class="btn primary" href="#add">Добавить задачу</a>
+      </nav>
+
+      <section class="todo-list">
+        <!-- Задача #1 -->
+        <article class="task" id="task-1">
+          <form class="task-toggle" method="post" action="/tasks/1/toggle">
+            <input type="hidden" name="_method" value="PATCH" />
+            <label class="checkbox">
+              <input
+                type="checkbox"
+                name="done"
+                onchange="this.form.submit()"
+                checked
+              />
+              <span class="checkmark"></span>
+            </label>
+          </form>
+
+          <div class="task-body">
+            <h3 class="task-title">Купить продукты</h3>
+            <p class="task-meta">
+              Файл:
+              <a href="/uploads/receipt.pdf" target="_blank">receipt.pdf</a>
+            </p>
+          </div>
+
+          <div class="task-actions">
+            <a class="btn" href="#edit-1">Редактировать</a>
+            <form
+              class="inline-form"
+              method="post"
+              action="/tasks/1/delete"
+              enctype="application/x-www-form-urlencoded"
+            >
+              <input type="hidden" name="_method" value="DELETE" />
+              <button class="btn danger" type="submit">Удалить</button>
+            </form>
+          </div>
+        </article>
+
+        <!-- Задача #2 -->
+        <article class="task" id="task-2">
+          <form class="task-toggle" method="post" action="/tasks/2/toggle">
+            <input type="hidden" name="_method" value="PATCH" />
+            <label class="checkbox">
+              <input type="checkbox" name="done" />
+              <span class="checkmark"></span>
+            </label>
+          </form>
+
+          <div class="task-body">
+            <h3 class="task-title">Подготовить отчёт</h3>
+            <p class="task-meta">Срок: 2025-11-15</p>
+          </div>
+
+          <div class="task-actions">
+            <a class="btn" href="#edit-2">Редактировать</a>
+            <form class="inline-form" method="post" action="/tasks/2/delete">
+              <input type="hidden" name="_method" value="DELETE" />
+              <button class="btn danger" type="submit">Удалить</button>
+            </form>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- === Add modal (через :target) === -->
+    <div id="add" class="modal">
+      <div class="modal-content">
+        <a class="modal-close" href="#">✕</a>
+        <h2>Добавить задачу</h2>
+        <form
+          method="post"
+          action="/tasks/create"
+          enctype="multipart/form-data"
+          class="form"
+        >
+          <label
+            >Название
+            <input name="title" required maxlength="200" />
+          </label>
+
+          <label
+            >Описание
+            <textarea name="description" rows="4"></textarea>
+          </label>
+
+          <label
+            >Файл (по желанию)
+            <input type="file" name="attachment" />
+          </label>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Создать</button>
+            <a class="btn" href="#">Отмена</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- === Edit modals для каждой задачи (пример) === -->
+    <div id="edit-1" class="modal">
+      <div class="modal-content">
+        <a class="modal-close" href="#">✕</a>
+        <h2>Редактировать: Купить продукты</h2>
+        <form
+          method="post"
+          action="/tasks/1/update"
+          enctype="multipart/form-data"
+          class="form"
+        >
+          <input type="hidden" name="_method" value="PUT" />
+          <label
+            >Название
+            <input name="title" value="Купить продукты" required />
+          </label>
+          <label
+            >Описание
+            <textarea name="description">Список: молоко, хлеб, яйца</textarea>
+          </label>
+          <label
+            >Заменить файл
+            <input type="file" name="attachment" />
+          </label>
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Сохранить</button>
+            <a class="btn" href="#">Отмена</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="edit-2" class="modal">
+      <div class="modal-content">
+        <a class="modal-close" href="#">✕</a>
+        <h2>Редактировать: Подготовить отчёт</h2>
+        <form
+          method="post"
+          action="/tasks/2/update"
+          enctype="multipart/form-data"
+          class="form"
+        >
+          <input type="hidden" name="_method" value="PUT" />
+          <label
+            >Название
+            <input name="title" value="Подготовить отчёт" required />
+          </label>
+          <label
+            >Описание
+            <textarea name="description">Данные за Q4</textarea>
+          </label>
+          <label
+            >Файл (замена)
+            <input type="file" name="attachment" />
+          </label>
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Сохранить</button>
+            <a class="btn" href="#">Отмена</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <p>Сделано без JavaScript.</p>
+    </footer>
+  </body>
+</html>
